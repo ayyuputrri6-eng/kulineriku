@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Dasbor UMKM Kulineriku — demo admin untuk mengelola produk, suplai, kolaborasi, dan katering." />
+  <meta name="theme-color" content="#0f1b36" />
+  <title>Dasbor UMKM — Kulineriku</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Lewati ke dasbor</a>
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ LOGIN VIEW ============ -->
+  <section class="login-shell" id="login-view" aria-labelledby="login-title">
+    <div class="login-card">
+      <a class="brand" href="index.html" aria-label="Kembali ke beranda">
+        <span class="brand__mark" aria-hidden="true">🍲</span>
+        <span class="brand__name">Kuliner<b>iku</b></span>
+      </a>
+      <h1 id="login-title">Dasbor UMKM</h1>
+      <p class="muted">Masuk untuk mengelola produk, suplai, kolaborasi, dan katering.</p>
+
+      <div class="login-notice" role="note">
+        ⚠ <b>Demonstrasi saja.</b> Autentikasi ini menggunakan <code>localStorage</code> browser dan tidak aman untuk produksi. Jangan masukkan data sensitif.
+      </div>
+
+      <form id="login-form" novalidate style="margin-top:var(--sp-4)">
+        <div class="form-group">
+          <label for="login-user">Username</label>
+          <input class="form-control" id="login-user" type="text" required placeholder="admin" autocomplete="username" />
+          <div class="field-error" data-error-for="user"></div>
+        </div>
+        <div class="form-group" style="margin-top:var(--sp-3)">
+          <label for="login-pass">Password</label>
+          <input class="form-control" id="login-pass" type="password" required placeholder="••••••" autocomplete="current-password" />
+          <div class="field-error" data-error-for="pass"></div>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" style="margin-top:var(--sp-4)">Masuk Dasbor</button>
+      </form>
+
+      <div class="demo-creds">
+        <b>Demo credentials</b><br />
+        Username: <code>admin</code> · Password: <code>kulineriku</code>
+      </div>
+      <p style="margin-top:var(--sp-4);font-size:0.85rem">
+        <a href="index.html">← Kembali ke situs publik</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN APP SHELL ============ -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <a class="brand" href="index.html" aria-label="Kulineriku beranda">
+        <span class="brand__mark" aria-hidden="true">🍲</span>
+        <span class="brand__name">Kuliner<b style="color:var(--terracotta)">iku</b></span>
+      </a>
+      <nav class="admin-nav" aria-label="Navigasi dasbor">
+        <a class="admin-nav__link is-active" href="#panel-overview" data-panel="overview">📊 Ringkasan</a>
+        <a class="admin-nav__link" href="#panel-b2c" data-panel="b2c">🍽️ Produk B2C</a>
+        <a class="admin-nav__link" href="#panel-b2b" data-panel="b2b">📦 Suplai B2B</a>
+        <a class="admin-nav__link" href="#panel-collab" data-panel="collab">🤝 Kolaborasi</a>
+        <a class="admin-nav__link" href="#panel-gb" data-panel="gb">🛒 Beli Kolektif</a>
+        <a class="admin-nav__link" href="#panel-catering" data-panel="catering">📅 Katering</a>
+        <a class="admin-nav__link" href="#panel-blog" data-panel="blog">📝 Microblog</a>
+        <a class="admin-nav__link" href="#panel-sellers" data-panel="sellers">🏪 Penjual UMKM</a>
+      </nav>
+      <div class="admin-sidebar__foot">
+        v1.0 · MVP demo<br/>© 2026 Kulineriku
+      </div>
+    </aside>
+
+    <main class="admin-main" id="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="page-title">Ringkasan Dasbor</h1>
+          <p class="muted" id="page-sub" style="margin:0">Sekilas metrik utama ekosistem Kulineriku.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">👁 Lihat Situs</a>
+          <button class="btn btn--ghost btn--sm" id="reset-btn" type="button">↺ Reset Demo Data</button>
+          <button class="btn btn--danger btn--sm" id="logout-btn" type="button">Keluar</button>
+        </div>
+      </div>
+
+      <!-- PANEL: Overview -->
+      <section class="admin-panel is-active" id="panel-overview" aria-labelledby="ov-title">
+        <h2 id="ov-title" class="sr-only">Ringkasan</h2>
+        <div class="metrics" id="metrics">
+          <div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><h4>Memuat metrik…</h4></div>
+        </div>
+
+        <div class="panel-card" style="margin-top:var(--sp-5)">
+          <div class="panel-head"><h3>Aktivitas Terbaru</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Tipe</th><th>Item</th><th>Status</th><th>Waktu</th></tr></thead>
+              <tbody id="recent-rows"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Memuat…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: B2C Products -->
+      <section class="admin-panel" id="panel-b2c" hidden aria-labelledby="b2c-title">
+        <h2 id="b2c-title" class="sr-only">Produk B2C</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Produk B2C</h3><p class="muted" style="margin:0">Makanan siap santap, kue &amp; camilan, makanan beku.</p></div>
+            <button class="btn btn--primary btn--sm" data-add="b2c">+ Tambah Produk</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Nama</th><th>Kategori</th><th>Penjual</th><th>Harga</th><th>Aksi</th></tr></thead>
+              <tbody id="b2c-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: B2B Supplies -->
+      <section class="admin-panel" id="panel-b2b" hidden aria-labelledby="b2b-title">
+        <h2 id="b2b-title" class="sr-only">Suplai B2B</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Suplai B2B</h3><p class="muted" style="margin:0">Bahan baku, kemasan, peralatan, jasa, dll.</p></div>
+            <button class="btn btn--primary btn--sm" data-add="b2b">+ Tambah Suplai</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Nama</th><th>Kategori</th><th>Penjual</th><th>Harga</th><th>Aksi</th></tr></thead>
+              <tbody id="b2b-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Collaborations -->
+      <section class="admin-panel" id="panel-collab" hidden aria-labelledby="collab-title">
+        <h2 id="collab-title" class="sr-only">Kolaborasi UMKM</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Kolaborasi UMKM</h3><p class="muted" style="margin:0">Listing kolaborasi aktif antar UMKM.</p></div>
+            <button class="btn btn--primary btn--sm" data-add="collab">+ Tambah Kolaborasi</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Judul</th><th>Mitra</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="collab-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Group Buys -->
+      <section class="admin-panel" id="panel-gb" hidden aria-labelledby="gb-title">
+        <h2 id="gb-title" class="sr-only">Beli Kolektif</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Beli Kolektif</h3><p class="muted" style="margin:0">Target pembelian grosir kolektif UMKM.</p></div>
+            <button class="btn btn--primary btn--sm" data-add="gb">+ Tambah Beli Kolektif</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Judul</th><th>Progres</th><th>Harga/UMKM</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="gb-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Catering -->
+      <section class="admin-panel" id="panel-catering" hidden aria-labelledby="ct-title">
+        <h2 id="ct-title" class="sr-only">Permintaan Katering</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Permintaan Katering Masuk</h3><p class="muted" style="margin:0">Kelola inquiry katering acara.</p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Nama</th><th>Acara</th><th>Tamu</th><th>Anggaran</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="catering-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Microblog -->
+      <section class="admin-panel" id="panel-blog" hidden aria-labelledby="bl-title">
+        <h2 id="bl-title" class="sr-only">Microblog</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Artikel Microblog</h3><p class="muted" style="margin:0">Tips kuliner &amp; kisah UMKM.</p></div>
+            <button class="btn btn--primary btn--sm" data-add="blog">+ Tulis Artikel</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Judul</th><th>Tag</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+              <tbody id="blog-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Sellers -->
+      <section class="admin-panel" id="panel-sellers" hidden aria-labelledby="sl-title">
+        <h2 id="sl-title" class="sr-only">Penjual UMKM</h2>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div><h3>Profil Penjual UMKM</h3><p class="muted" style="margin:0">Kelola atribut kepercayaan penjual.</p></div>
+            <button class="btn btn--primary btn--sm" data-add="seller">+ Tambah Penjual</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Nama</th><th>Tipe</th><th>Lokasi</th><th>Verifikasi</th><th>Aksi</th></tr></thead>
+              <tbody id="seller-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for CRUD forms -->
+  <div class="modal-overlay" id="crud-modal" role="dialog" aria-modal="true" aria-labelledby="crud-title" aria-hidden="true">
+    <div class="modal modal--wide">
+      <button class="modal__close" id="crud-close" aria-label="Tutup">&times;</button>
+      <h3 id="crud-title" style="margin-bottom:var(--sp-4)">Form</h3>
+      <form id="crud-form" novalidate>
+        <div id="crud-fields"><!-- diisi admin.js --></div>
+        <div style="display:flex;gap:10px;margin-top:var(--sp-5);justify-content:flex-end">
+          <button type="button" class="btn btn--ghost btn--sm" id="crud-cancel">Batal</button>
+          <button type="submit" class="btn btn--primary btn--sm">Simpan</button>
+        </div>
+        <div class="form-feedback" id="crud-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/admin.js" defer></script>
+  <script type="module" src="./js/three-bg.js"></script>
+</body>
+</html>

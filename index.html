@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Kulineriku — marketplace kuliner B2C, suplai usaha & beli kolektif B2B, kolaborasi UMKM, dan katering acara di Indonesia." />
+  <meta name="theme-color" content="#f7f3ee" />
+  <title>Kulineriku — Marketplace & Ekosistem Kuliner UMKM Indonesia</title>
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E" />
+
+  <!-- Three.js importmap (loaded from CDN; never via npm) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Ambient 3D background canvas (graceful no-op if WebGL/WebGPU unavailable) -->
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Kulineriku beranda">
+        <span class="brand__mark" aria-hidden="true">🍲</span>
+        <span class="brand__name">Kuliner<b>iku</b></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+        <a class="main-nav__link" href="#marketplace">Marketplace</a>
+        <a class="main-nav__link" href="#b2b">B2B &amp; Kolaborasi</a>
+        <a class="main-nav__link" href="#catering">Katering Acara</a>
+        <span class="header-cta">
+          <a class="btn btn--primary btn--sm" href="#gabung-umkm">Gabung UMKM</a>
+        </span>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu">
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="hero__pill"><span class="dot"></span> Ekosistem kuliner Indonesia</span>
+          <h1 id="hero-title">Satu Pintu Menuju<br/>Kuliner &amp; UMKM Nusantara.</h1>
+          <p class="hero__sub lead">
+            Beli makanan, kue, dan frozen dari dapur rumahan terpercaya — atau pesan katering untuk setiap acara.
+            Sekaligus bantu UMKM belanja bahan grosir, ikut beli kolektif, dan berkolaborasi sesama pelaku usaha.
+          </p>
+          <div class="hero__cta-row">
+            <a class="btn btn--primary" href="#marketplace">Jelajahi Kuliner</a>
+            <a class="btn btn--ghost" href="#catering">Pesan Katering</a>
+          </div>
+          <div class="hero__stats">
+            <div><div class="stat__num">500+</div><div class="stat__label">UMKM tergabung</div></div>
+            <div><div class="stat__num">12.000+</div><div class="stat__label">Transaksi tercatat</div></div>
+            <div><div class="stat__num">30+</div><div class="stat__label">Kota terlayani</div></div>
+          </div>
+        </div>
+
+        <!-- Interactive ecosystem mockup -->
+        <div class="hero__mock" role="img" aria-label="Pratinjau ekosistem Kulineriku: produk B2C, suplai B2B, dan kolaborasi UMKM">
+          <div class="mock-card mock-card--wide mock-card--light">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <span class="pill-sm">B2C</span>
+                <h4 style="margin-top:6px">Nasi Liwet Komplit</h4>
+                <div class="price">Rp35.000</div>
+              </div>
+              <span class="emoji">🍛</span>
+            </div>
+            <div class="mock-bar"><span style="width:78%"></span></div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">Stok harian</div>
+          </div>
+          <div class="mock-card mock-card--accent">
+            <span class="emoji">🤝</span>
+            <h4>Kolaborasi UMKM</h4>
+            <div style="font-size:0.78rem;opacity:.9">Kopi × Kue — Paket Sarapan</div>
+          </div>
+          <div class="mock-card mock-card--terra">
+            <span class="emoji">📦</span>
+            <h4>Beli Kolektif</h4>
+            <div class="mock-bar"><span style="width:80%"></span></div>
+            <div style="font-size:0.75rem;opacity:.9;margin-top:4px">8 / 10 UMKM</div>
+          </div>
+          <div class="mock-card mock-card--light">
+            <span class="emoji">🛒</span>
+            <h4>Suplai B2B</h4>
+            <div style="font-size:0.82rem;color:var(--muted)">Bahan baku · Kemasan · Jasa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT & PILLARS ============ -->
+    <section class="section" id="about" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Tiga Pilar Ekosistem</p>
+          <h2 id="pillars-title">Satu platform untuk semua kebutuhan kuliner — konsumen, pelaku usaha, dan kolaborasi.</h2>
+          <p class="lead">Kulineriku menyatukan tiga dunia yang selama ini terpisah: belanja kuliner rumahan untuk konsumen, suplai &amp; efisiensi biaya untuk UMKM, serta ruang kolaborasi agar usaha tumbuh bersama.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__card bento__card--feature">
+            <div class="bento__icon" aria-hidden="true">🍽️</div>
+            <h3>Marketplace Kuliner B2C</h3>
+            <p>Beragam makanan siap santap, kue &amp; camilan, dan makanan beku dari dapur UMKM terpercaya. Setiap penjual lengkap dengan profil kepercayaan: Halal, PIRT, NIB, jam operasional, dan riwayat transaksi.</p>
+            <ul class="bento__list">
+              <li>Makanan siap santap rumahan</li>
+              <li>Kue basah, kering, dan hampers</li>
+              <li>Frozen food ready-to-cook</li>
+            </ul>
+          </article>
+
+          <article class="bento__card bento__card--olive">
+            <div class="bento__icon" aria-hidden="true">📦</div>
+            <h3>Suplai Usaha &amp; Beli Kolektif B2B</h3>
+            <p>Bahan baku, kemasan, peralatan, dan jasa grosir untuk UMKM. Gabung Beli Kolektif untuk harga lebih hemat.</p>
+            <ul class="bento__list">
+              <li>Bahan baku &amp; produk setengah jadi</li>
+              <li>Kemasan, label, peralatan</li>
+              <li>Jasa pengiriman, foto &amp; desain</li>
+            </ul>
+          </article>
+
+          <article class="bento__card">
+            <div class="bento__icon" aria-hidden="true">🤝</div>
+            <h3>Kolaborasi UMKM &amp; Katering Acara</h3>
+            <p>Temukan partner usaha dan layani pesanan katering — rapat, pernikahan, pengajian, hingga acara kantor.</p>
+            <ul class="bento__list">
+              <li>Listing kolaborasi aktif</li>
+              <li>Pesanan acara multi-UMKM</li>
+              <li>Calculator anggaran katering</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKETPLACE SHOWCASE ============ -->
+    <section class="section" id="marketplace" aria-labelledby="marketplace-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Marketplace</p>
+          <h2 id="marketplace-title">Jelajahi kuliner, suplai usaha, dan kolaborasi UMKM.</h2>
+          <p class="lead">Tiga tab terpisah untuk pengalaman belanja yang fokus. Klik kartu apa pun untuk melihat profil kepercayaan penjual lengkap.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Kategori marketplace">
+          <button class="tab-btn" role="tab" id="tab-b2c" aria-selected="true" aria-controls="panel-b2c" data-tab="b2c">Kuliner B2C</button>
+          <button class="tab-btn" role="tab" id="tab-b2b" aria-selected="false" aria-controls="panel-b2b" data-tab="b2b" tabindex="-1">Kebutuhan Usaha (B2B)</button>
+          <button class="tab-btn" role="tab" id="tab-collab" aria-selected="false" aria-controls="panel-collab" data-tab="collab" tabindex="-1">Kolaborasi &amp; Beli Kolektif</button>
+        </div>
+
+        <!-- TAB 1: B2C -->
+        <div class="tab-panel is-active" role="tabpanel" id="panel-b2c" aria-labelledby="tab-b2c">
+          <div class="filter-bar">
+            <div class="filter-bar__search">
+              <span class="icon" aria-hidden="true">🔍</span>
+              <input type="search" id="b2c-search" placeholder="Cari makanan, kue, frozen…" aria-label="Cari produk B2C" />
+            </div>
+            <div class="chip-group" id="b2c-filters" role="group" aria-label="Filter kategori B2C">
+              <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+              <button class="chip" data-filter="Makanan Siap Santap">Makanan Siap Santap</button>
+              <button class="chip" data-filter="Kue & Camilan">Kue &amp; Camilan</button>
+              <button class="chip" data-filter="Makanan Beku">Makanan Beku</button>
+            </div>
+          </div>
+          <div class="product-grid" id="b2c-grid" aria-live="polite" aria-busy="true">
+            <div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><h4>Memuat produk…</h4></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: B2B -->
+        <div class="tab-panel" role="tabpanel" id="panel-b2b" aria-labelledby="tab-b2b" hidden>
+          <div class="filter-bar">
+            <div class="filter-bar__search">
+              <span class="icon" aria-hidden="true">🔍</span>
+              <input type="search" id="b2b-search" placeholder="Cari bahan baku, kemasan, jasa…" aria-label="Cari suplai B2B" />
+            </div>
+            <div class="chip-group" id="b2b-filters" role="group" aria-label="Filter kategori B2B">
+              <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+              <button class="chip" data-filter="Bahan Baku">Bahan Baku</button>
+              <button class="chip" data-filter="Kemasan & Label">Kemasan &amp; Label</button>
+              <button class="chip" data-filter="Peralatan & Bumbu">Peralatan &amp; Bumbu</button>
+              <button class="chip" data-filter="Produk Setengah Jadi">Produk Setengah Jadi</button>
+              <button class="chip" data-filter="Jasa">Jasa</button>
+            </div>
+          </div>
+          <div class="product-grid" id="b2b-grid" aria-live="polite" aria-busy="true">
+            <div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><h4>Memuat suplai…</h4></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Collaborations & Group Buy -->
+        <div class="tab-panel" role="tabpanel" id="panel-collab" aria-labelledby="tab-collab" hidden>
+          <div class="filter-bar">
+            <div class="chip-group" id="collab-filters" role="group" aria-label="Filter kolaborasi">
+              <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+              <button class="chip" data-filter="Kolaborasi">Kolaborasi UMKM</button>
+              <button class="chip" data-filter="Beli Kolektif">Beli Kolektif</button>
+            </div>
+          </div>
+          <div class="collab-grid" id="collab-grid" aria-live="polite" aria-busy="true">
+            <div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><h4>Memuat kolaborasi…</h4></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENT CATERING ============ -->
+    <section class="section" id="catering" aria-labelledby="catering-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Katering &amp; Acara</p>
+          <h2 id="catering-title">Pesan katering untuk setiap momen — satu UMKM atau kolaborasi multi-UMKM.</h2>
+          <p class="lead">Pilih jenis acara, jumlah tamu, dan anggaran. Sistem kami menghitung estimasi biaya dan menyarankan skema pemenuhan terbaik.</p>
+        </div>
+
+        <div class="catering">
+          <div class="catering__grid">
+            <form id="catering-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Nama Penanggung Jawab</label>
+                  <input class="form-control" id="c-name" name="name" type="text" required placeholder="Nama lengkap" />
+                  <div class="field-error" data-error-for="name"></div>
+                </div>
+                <div class="form-group">
+                  <label for="c-contact">Kontak (WhatsApp/Telepon)</label>
+                  <input class="form-control" id="c-contact" name="contact" type="tel" required placeholder="+62 812-xxxx-xxxx" />
+                  <div class="field-error" data-error-for="contact"></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Jenis Acara</label>
+                  <span class="hint">Pilih salah satu</span>
+                  <div class="event-type-grid" role="radiogroup" aria-label="Jenis acara" id="event-types">
+                    <label class="event-type"><input type="radio" name="eventType" value="Rapat" /><span>🏢 Rapat</span></label>
+                    <label class="event-type"><input type="radio" name="eventType" value="Ulang Tahun" /><span>🎂 Ulang Tahun</span></label>
+                    <label class="event-type"><input type="radio" name="eventType" value="Pernikahan" /><span>💍 Pernikahan</span></label>
+                    <label class="event-type"><input type="radio" name="eventType" value="Pengajian" /><span>🕌 Pengajian</span></label>
+                    <label class="event-type"><input type="radio" name="eventType" value="Acara Kantor" /><span>🏛️ Acara Kantor</span></label>
+                    <label class="event-type"><input type="radio" name="eventType" value="Seminar" /><span>🎤 Seminar</span></label>
+                  </div>
+                  <div class="field-error" data-error-for="eventType"></div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="c-guests">Jumlah Tamu</label>
+                    <input class="form-control" id="c-guests" name="guests" type="number" min="1" max="2000" required placeholder="contoh: 50" />
+                    <div class="field-error" data-error-for="guests"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="c-budget">Anggaran (Rp)</label>
+                    <input class="form-control" id="c-budget" name="budget" type="number" min="50000" step="10000" required placeholder="contoh: 1500000" />
+                    <div class="field-error" data-error-for="budget"></div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="c-date">Tanggal Acara</label>
+                    <input class="form-control" id="c-date" name="date" type="date" required />
+                    <div class="field-error" data-error-for="date"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="c-fulfillment">Skema Pemenuhan</label>
+                    <select class="form-control" id="c-fulfillment" name="fulfillment" required>
+                      <option value="">— pilih —</option>
+                      <option value="single">Satu UMKM</option>
+                      <option value="multi">Multi-UMKM (Kolaborasi)</option>
+                    </select>
+                    <div class="field-error" data-error-for="fulfillment"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="c-notes">Catatan &amp; Preferensi Menu</label>
+                  <textarea class="form-control" id="c-notes" name="notes" placeholder="Contoh: menu Indonesia, non-pedas, hindari seafood."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block">Kirim Permintaan Katering</button>
+                <div class="form-feedback" id="catering-feedback" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+
+            <aside class="catering__summary" aria-label="Ringkasan estimasi">
+              <h3>Ringkasan Estimasi</h3>
+              <p style="font-size:0.9rem;opacity:.9">Perhitungan otomatis berdasarkan input Anda.</p>
+              <ul id="catering-summary">
+                <li><span>Jenis acara</span><b id="sum-event">—</b></li>
+                <li><span>Jumlah tamu</span><b id="sum-guests">—</b></li>
+                <li><span>Anggaran</span><b id="sum-budget">—</b></li>
+                <li><span>Per pax</span><b id="sum-ppx">—</b></li>
+                <li><span>Skema</span><b id="sum-scheme">—</b></li>
+                <li><span>Status estimasi</span><b id="sum-status">Belum lengkap</b></li>
+              </ul>
+              <p style="font-size:0.78rem;opacity:.8;margin-top:var(--sp-4)">* Estimasi indikatif. Tim Kulineriku akan konfirmasi via WhatsApp dalam 1×24 jam.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section class="section" id="social-proof" aria-labelledby="social-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Kata Mereka</p>
+          <h2 id="social-title">Dipercaya konsumen, event organizer, dan sesama UMKM.</h2>
+        </div>
+        <div class="testimonials" id="testimonials">
+          <div class="state-box"><div class="spinner"></div><h4>Memuat testimoni…</h4></div>
+        </div>
+        <p class="muted" style="text-align:center;margin-top:var(--sp-4);font-size:0.82rem;font-style:italic">
+          ⚠ Konten demonstrasi — nama dan kutipan di atas adalah contoh untuk tujuan demo MVP.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ MICROBLOG ============ -->
+    <section class="section" id="blog" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Komunitas &amp; Tips Kuliner</p>
+          <h2 id="blog-title">Cerita UMKM, tips usaha, dan inspirasi kuliner terbaru.</h2>
+        </div>
+        <div class="blog-grid" id="blog-grid">
+          <div class="state-box"><div class="spinner"></div><h4>Memuat artikel…</h4></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GABUNG UMKM CTA ============ -->
+    <section class="section" id="gabung-umkm" aria-labelledby="join-title">
+      <div class="container">
+        <div class="panel-card" style="background:linear-gradient(135deg, var(--navy), var(--olive-dark));color:var(--cream);text-align:center;padding-block:clamp(32px,6vw,56px)">
+          <h2 id="join-title" style="color:var(--cream)">Gabung sebagai UMKM Kuliner</h2>
+          <p style="max-width:60ch;margin-inline:auto;opacity:.9">Daftar gratis, lengkapi profil kepercayaan, dan mulai jualan B2C, suplai B2B, atau buka peluang kolaborasi dengan ratusan UMKM lain.</p>
+          <div class="hero__cta-row" style="justify-content:center;margin-top:var(--sp-4)">
+            <a class="btn btn--primary" href="admin.html">Buka Dasbor UMKM</a>
+            <a class="btn btn--ghost" href="#marketplace" style="color:var(--cream);border-color:rgba(247,243,238,0.4)">Lihat Marketplace</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="brand" href="#top" aria-label="Kulineriku beranda">
+            <span class="brand__mark" aria-hidden="true">🍲</span>
+            <span class="brand__name" style="color:var(--cream)">Kuliner<b style="color:var(--terracotta)">iku</b></span>
+          </a>
+          <p>Ekosistem kuliner &amp; UMKM Indonesia — menyatukan konsumen, pelaku usaha, dan kolaborasi dalam satu pintu.</p>
+          <div class="social-row" aria-label="Media sosial">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="TikTok">TT</a>
+            <a href="#" aria-label="WhatsApp">WA</a>
+            <a href="#" aria-label="Email">✉</a>
+          </div>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#marketplace">Marketplace B2C</a></li>
+            <li><a href="#b2b">Suplai &amp; Beli Kolektif</a></li>
+            <li><a href="#catering">Katering Acara</a></li>
+            <li><a href="admin.html">Dasbor UMKM</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Perusahaan</h4>
+          <ul>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#blog">Komunitas &amp; Tips</a></li>
+            <li><a href="#social-proof">Testimoni</a></li>
+            <li><a href="#gabung-umkm">Gabung UMKM</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="mailto:halo@kulineriku.id">halo@kulineriku.id</a></li>
+            <li><a href="tel:+6281200000000">+62 812-0000-0000</a></li>
+            <li>Jakarta, Indonesia</li>
+            <li>Senin–Sabtu, 08.00–20.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Kulineriku. Semua hak dilindungi. Konten demo untuk MVP.</span>
+        <span>Dibuat dengan HTML, CSS &amp; Vanilla JS · Three.js ambient motion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trust Profile Modal -->
+  <div class="modal-overlay" id="trust-modal" role="dialog" aria-modal="true" aria-labelledby="trust-title" aria-hidden="true">
+    <div class="modal" id="trust-modal-inner">
+      <button class="modal__close" id="trust-close" aria-label="Tutup profil">&times;</button>
+      <div id="trust-content"><!-- diisi app.js --></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js" defer></script>
+  <script type="module" src="./js/three-bg.js"></script>
+</body>
+</html>
